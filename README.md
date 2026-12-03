@@ -10,26 +10,27 @@
 
 <p align="center">
   <a href="https://github.com/Spoopy-Bot?tab=overview#contributions">
-    <img width="700" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Spoopy-Bot&amp;theme=github_dark&amp;animation=draw&amp;duration=2" alt="GitHub contribution activity over the past year">
+    <img width="700" src="https://ghchart.rshah.org/9a72ed/Spoopy-Bot" alt="Contribution calendar showing public activity and anonymized private contributions">
   </a>
 </p>
 
 <p align="center">
+  <a href="https://github.com/Spoopy-Bot?tab=overview#contributions">See the exact contribution count and daily breakdown on GitHub</a>
+</p>
+
+<details>
+<summary>Public repository statistics</summary>
+
+These cards reflect public data. The contribution calendar above also reflects anonymized private activity.
+
+<p align="center">
   <a href="https://github.com/Spoopy-Bot?tab=overview">
-    <img width="345" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Spoopy-Bot&amp;theme=github_dark" alt="GitHub contribution totals and repository stars">
+    <img width="345" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Spoopy-Bot&amp;theme=github_dark" alt="Statistics based on public GitHub activity">
   </a>
   <a href="https://github.com/Spoopy-Bot?tab=repositories">
     <img width="345" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Spoopy-Bot&amp;theme=github_dark" alt="Languages across public repositories">
   </a>
 </p>
-
-<details>
-<summary>How to read these cards</summary>
-
-The activity graph shows the past year. Language shares describe the languages represented in repositories. They do not measure time spent coding.
-
-- [GitHub contribution calendar](https://github.com/Spoopy-Bot?tab=overview#contributions)
-- [Browse public repositories](https://github.com/Spoopy-Bot?tab=repositories)
 
 </details>
 
