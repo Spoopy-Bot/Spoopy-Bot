@@ -27,42 +27,48 @@ function readCalendar(html) {
 function card(title, description, height, content) {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="' + height + '" viewBox="0 0 700 ' + height + '" role="img" aria-labelledby="title desc">\n' +
     '<title id="title">' + escape(title) + '</title><desc id="desc">' + escape(description) + '</desc>\n' +
-    '<rect x=".5" y=".5" width="699" height="' + (height - 1) + '" rx="14" fill="#0d1117" stroke="#30363d"/>\n' +
+    '<defs><linearGradient id="surface" x2="0" y2="1"><stop stop-color="#141a22"/><stop offset="1" stop-color="#0d1117"/></linearGradient><linearGradient id="trend-fill" x2="0" y2="1"><stop stop-color="#f0f6fc" stop-opacity=".22"/><stop offset="1" stop-color="#f0f6fc" stop-opacity="0"/></linearGradient></defs><rect x=".5" y=".5" width="699" height="' + (height - 1) + '" rx="17" fill="url(#surface)" stroke="#30363d"/>\n' +
     '<g font-family="Segoe UI, sans-serif" fill="#f0f6fc">' + content + '</g></svg>\n';
 }
 
-function activityCards(rows) {
+function activityCards(rows, year) {
   const months = new Map();
   for (const { date, count } of rows) {
     const month = date.slice(0, 7);
     months.set(month, (months.get(month) ?? 0) + count);
   }
-  const values = [...months];
-  const peak = Math.max(...values.map(([, count]) => count));
-  const interval = Math.max(1, Math.ceil(peak / 300) * 100);
+  const values = Array.from({ length: 12 }, (_, i) => {
+    const month = year + '-' + String(i + 1).padStart(2, '0');
+    return [month, months.get(month) ?? null];
+  });
+  const elapsed = values.filter(([, count]) => count !== null);
+  const lastX = 58 + (elapsed.length - 1) * 612 / 11;
+  const peak = Math.max(...elapsed.map(([, count]) => count));
+  const interval = Math.max(10, Math.ceil(peak / 150) * 50);
   const limit = interval * 3;
   const x = (i) => 58 + i * 612 / (values.length - 1);
   const y = (n) => 203 - n * 126 / limit;
-  const points = values.map(([, count], i) => x(i).toFixed(2) + ',' + y(count).toFixed(2)).join(' ');
+  const points = elapsed.map(([, count], i) => x(i).toFixed(2) + ',' + y(count).toFixed(2)).join(' ');
   const grid = Array.from({ length: 4 }, (_, i) => {
     const tick = i * interval;
     return '<path d="M58 ' + y(tick) + 'H670" stroke="#30363d"/>' +
       '<text x="47" y="' + (y(tick) + 4) + '" text-anchor="end">' + number.format(tick) + '</text>';
   }).join('');
   const monthName = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
-  const labels = values.map(([month], i) => i % 2 === 0
+  const labels = values.map(([month], i) => i % 2 === 0 || i === 11
     ? '<text x="' + x(i) + '" y="225" text-anchor="middle">' + monthName.format(new Date(month + '-01T00:00:00Z')) + '</text>' : '').join('');
-  const trend = card('Contribution trend', 'Monthly contribution counts, including anonymized private activity. ' +
-    values.map(([month, count]) => month + ': ' + count).join('; '), 247,
-    '<text x="25" y="33" font-size="19" font-weight="700">Contribution trend</text>' +
-    '<text x="670" y="33" text-anchor="end" font-size="12" fill="#9da7b3">Monthly · first and last months may be partial</text>' +
+  const trend = card('Contribution trend', year + ' monthly contribution counts, including anonymized private activity. ' +
+    elapsed.map(([month, count]) => month + ': ' + count).join('; '), 247,
+    '<text x="25" y="33" font-size="19" font-weight="700">Contribution trend · ' + year + '</text>' +
+    '<text x="670" y="33" text-anchor="end" font-size="12" fill="#9da7b3">Contributions by month</text>' +
     '<g font-size="12" fill="#9da7b3">' + grid + labels + '</g>' +
-    '<polygon points="58,203 ' + points + ' 670,203" fill="#f0f6fc" opacity=".08"/>' +
-    '<polyline points="' + points + '" fill="none" stroke="#f0f6fc" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
+    '<polygon points="58,203 ' + points + ' ' + lastX + ',203" fill="url(#trend-fill)"/>' +
+    '<polyline points="' + points + '" fill="none" stroke="#f0f6fc" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '<circle cx="' + lastX + '" cy="' + y(elapsed.at(-1)[1]) + '" r="4" fill="#f0f6fc"/>');
   const total = rows.reduce((sum, { count }) => sum + count, 0);
   const active = rows.filter(({ count }) => count > 0).length;
   const busiest = Math.max(...rows.map(({ count }) => count));
-  const stats = [['Contributions', total], ['Active days', active], ['Busiest day', busiest]];
+  const stats = [[year + ' contributions', total], ['Active days', active], ['Busiest day', busiest]];
   const summary = card('Contribution summary', stats.map(([name, value]) => name + ': ' + value).join('; ') +
     '. Includes anonymized private contributions.', 125,
     '<path d="M233 34V99 M467 34V99" stroke="#30363d"/>' +
@@ -126,17 +132,25 @@ async function languageCard(token) {
   return card('Code by language', entries.map(([language], i) => language + ': ' + percent(i)).join('; '), 291,
     '<text x="25" y="33" font-size="19" font-weight="700">Code by language</text>' +
     '<text x="670" y="33" text-anchor="end" font-size="12" fill="#9da7b3">Share of code bytes</text>' + content +
-    '<text x="176" y="173" text-anchor="middle" font-size="29" font-weight="700">100%</text>');
+    '<text x="176" y="173" text-anchor="middle" font-size="29" font-weight="700">' + number.format(counts.size) + '</text><text x="176" y="195" text-anchor="middle" font-size="12" fill="#9da7b3">detected languages</text>');
 }
 
 const localCalendar = process.argv[2];
+const today = new Date().toISOString().slice(0, 10);
+const year = today.slice(0, 4);
+const calendarUrl = 'https://github.com/users/' + owner + '/contributions?from=' + year + '-01-01&to=' + year + '-12-31';
 const html = localCalendar
   ? await readFile(resolve(localCalendar), 'utf8')
-  : await (await request('https://github.com/users/' + owner + '/contributions')).text();
-const cards = activityCards(readCalendar(html));
-await writeFile(new URL('activity-trend.svg', assets), cards.trend);
-await writeFile(new URL('activity-summary.svg', assets), cards.summary);
+  : await (await request(calendarUrl)).text();
+const rows = readCalendar(html);
+const yearRows = rows.filter(({ date }) => date.startsWith(year + '-') && date <= today);
+if (yearRows[0]?.date !== year + '-01-01' || yearRows.at(-1)?.date !== today) {
+  throw new Error('GitHub did not return the current calendar year through today');
+}
+const cards = activityCards(yearRows, year);
+await writeFile(new URL('activity-year-trend.svg', assets), cards.trend);
+await writeFile(new URL('activity-year-summary.svg', assets), cards.summary);
 if (process.env.PROFILE_LANGUAGE_TOKEN) {
-  await writeFile(new URL('language-share-dark.svg', assets), await languageCard(process.env.PROFILE_LANGUAGE_TOKEN));
+  await writeFile(new URL('language-share-profile.svg', assets), await languageCard(process.env.PROFILE_LANGUAGE_TOKEN));
 }
 console.log('Contribution cards: ' + cards.total + ' contributions, ' + cards.active + ' active days, peak ' + cards.busiest + ', through ' + cards.date);

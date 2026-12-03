@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="142" viewBox="0 0 700 142" role="img" aria-labelledby="title">
+  <title id="title">Spoopy-Bot</title>
+  <defs>
+    <linearGradient id="surface" x2="0" y2="1"><stop stop-color="#141a22"/><stop offset="1" stop-color="#0d1117"/></linearGradient>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#30363d"/></pattern>
+  </defs>
+  <style>
+    .signal { animation: move-signal 7s linear infinite; }
+    @keyframes move-signal { to { stroke-dashoffset: -700; } }
+    @media (prefers-reduced-motion: reduce) { .signal { animation: none; } }
+  </style>
+  <rect x=".5" y=".5" width="699" height="141" rx="17" fill="url(#surface)" stroke="#30363d"/>
+  <rect x="17" y="17" width="666" height="108" rx="10" fill="url(#dots)"/>
+  <path d="M25 108H207L225 123H475L493 108H675" fill="none" stroke="#30363d"/>
+  <path class="signal" d="M25 108H207L225 123H475L493 108H675" pathLength="700" fill="none" stroke="#e6edf3" stroke-width="1.5" stroke-dasharray="55 645"/>
+  <rect x="186" y="39" width="328" height="62" rx="13" fill="#10151c"/>
+  <text x="350" y="81" fill="#f0f6fc" font-family="Segoe UI, sans-serif" font-size="39" font-weight="700" letter-spacing="-1" text-anchor="middle">Spoopy-Bot</text>
+</svg>
