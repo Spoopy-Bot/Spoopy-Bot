@@ -4,7 +4,7 @@
 
 <h1 align="center">Spoopy-Bot</h1>
 
-<p align="center">I build desktop tools, work with data, and document how things fit together.</p>
+<p align="center">I build desktop tools, work with data, and document how things fit together. Elixir is my favorite programming language.</p>
 
 ## GitHub activity
 
