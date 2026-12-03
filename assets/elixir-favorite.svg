@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="181" height="29" viewBox="0 0 181 29" role="img" aria-labelledby="title">
+  <title id="title">Favorite language: Elixir</title>
+  <rect x=".5" y=".5" width="180" height="28" rx="14" fill="#f3e8ff" stroke="#b987dc"/>
+  <text x="90.5" y="19" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" fill="#462759">Favorite language: <tspan fill="#8847B9" font-weight="800">Elixir</tspan></text>
+</svg>

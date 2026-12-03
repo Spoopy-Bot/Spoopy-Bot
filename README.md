@@ -4,35 +4,19 @@
 
 <h1 align="center">Spoopy-Bot</h1>
 
-<p align="center">I build desktop tools, work with data, and document how things fit together. Elixir is my favorite programming language.</p>
-
-## GitHub activity
+<p align="center">I build desktop tools, work with data, and document how things fit together.</p>
 
 <p align="center">
-  <a href="https://github.com/Spoopy-Bot?tab=overview#contributions">
-    <img width="700" src="https://ghchart.rshah.org/9a72ed/Spoopy-Bot" alt="Contribution calendar showing public activity and anonymized private contributions">
-  </a>
+  <a href="https://elixir-lang.org/"><img src="assets/elixir-favorite.svg" alt="Favorite programming language: Elixir"></a>
 </p>
+
+## Languages across repositories
 
 <p align="center">
-  <a href="https://github.com/Spoopy-Bot?tab=overview#contributions">See the exact contribution count and daily breakdown on GitHub</a>
+  <img src="assets/languages.svg" width="700" alt="Repositories by language: HTML 7, CSS 5, Python 5, JavaScript 3, Shell 3, Batchfile 2, Java 2, TeX 2.">
 </p>
 
-<details>
-<summary>Public repository statistics</summary>
-
-These cards reflect public data. The contribution calendar above also reflects anonymized private activity.
-
-<p align="center">
-  <a href="https://github.com/Spoopy-Bot?tab=overview">
-    <img width="345" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Spoopy-Bot&amp;theme=github_dark" alt="Statistics based on public GitHub activity">
-  </a>
-  <a href="https://github.com/Spoopy-Bot?tab=repositories">
-    <img width="345" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Spoopy-Bot&amp;theme=github_dark" alt="Languages across public repositories">
-  </a>
-</p>
-
-</details>
+Top languages by repository count across my public and private GitHub repositories. One repository can count toward several languages. Forks are excluded. Snapshot: 2026-12-03.
 
 <details>
 <summary>Tools I work with</summary>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="308" viewBox="0 0 700 308" role="img" aria-labelledby="title desc">
+  <title id="title">Languages across repositories</title>
+  <desc id="desc">Number of repositories containing each language. HTML: 7; CSS: 5; Python: 5; JavaScript: 3; Shell: 3; Batchfile: 2; Java: 2; TeX: 2.</desc>
+  <rect x=".5" y=".5" width="699" height="307" rx="14" fill="#151222" stroke="#493661"/>
+  <text x="24" y="34" fill="#f4efff" font-family="Segoe UI, sans-serif" font-weight="700" font-size="19">Languages across repositories</text>
+  <text x="666" y="34" text-anchor="end" fill="#cdb7de" font-family="Segoe UI, sans-serif" font-size="13">Repository count</text>
+  <path d="M24 50H676" stroke="#493661"/>
+  <g fill="#efdef9" font-family="Segoe UI, sans-serif" font-size="14">
+    <text x="24" y="80">HTML</text><rect x="158" y="68" width="460" height="13" rx="6" fill="#29243a"/><rect x="158" y="68" width="322" height="13" rx="6" fill="#bb8aeb"/><text x="666" y="80" text-anchor="end">7</text>
+    <text x="24" y="108">CSS</text><rect x="158" y="96" width="460" height="13" rx="6" fill="#29243a"/><rect x="158" y="96" width="230" height="13" rx="6" fill="#995dca"/><text x="666" y="108" text-anchor="end">5</text>
+    <text x="24" y="136">Python</text><rect x="158" y="124" width="460" height="13" rx="6" fill="#29243a"/><rect x="158" y="124" width="230" height="13" rx="6" fill="#995dca"/><text x="666" y="136" text-anchor="end">5</text>
+    <text x="24" y="164">JavaScript</text><rect x="158" y="152" width="460" height="13" rx="6" fill="#29243a"/><rect x="158" y="152" width="138" height="13" rx="6" fill="#995dca"/><text x="666" y="164" text-anchor="end">3</text>
+    <text x="24" y="192">Shell</text><rect x="158" y="180" width="460" height="13" rx="6" fill="#29243a"/><rect x="158" y="180" width="138" height="13" rx="6" fill="#995dca"/><text x="666" y="192" text-anchor="end">3</text>
+    <text x="24" y="220">Batchfile</text><rect x="158" y="208" width="460" height="13" rx="6" fill="#29243a"/><rect x="158" y="208" width="92" height="13" rx="6" fill="#995dca"/><text x="666" y="220" text-anchor="end">2</text>
+    <text x="24" y="248">Java</text><rect x="158" y="236" width="460" height="13" rx="6" fill="#29243a"/><rect x="158" y="236" width="92" height="13" rx="6" fill="#995dca"/><text x="666" y="248" text-anchor="end">2</text>
+    <text x="24" y="276">TeX</text><rect x="158" y="264" width="460" height="13" rx="6" fill="#29243a"/><rect x="158" y="264" width="92" height="13" rx="6" fill="#995dca"/><text x="666" y="276" text-anchor="end">2</text>
+  </g>
+</svg>
