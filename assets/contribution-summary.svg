@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="125" viewBox="0 0 700 125" role="img" aria-labelledby="title desc">
+  <title id="title">Contribution summary</title>
+  <desc id="desc">1,421 contributions across 160 active days. The busiest day had 74 contributions. Totals include anonymized private activity.</desc>
+  <style>
+    .ink { fill: #1f2328; }
+    .muted { fill: #59636e; }
+    .rule { stroke: #d1d9e0; }
+    .accent { fill: #8847B9; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #f0f6fc; }
+      .muted { fill: #9198a1; }
+      .rule { stroke: #3d444d; }
+      .accent { fill: #c58df1; }
+    }
+  </style>
+  <g font-family="Segoe UI, sans-serif" text-anchor="middle">
+    <path class="rule" d="M233 35V101 M467 35V101"/>
+    <text x="117" y="66" class="accent" font-size="31" font-weight="700">1,421</text><text x="117" y="91" class="muted" font-size="13">Contributions</text>
+    <text x="350" y="66" class="accent" font-size="31" font-weight="700">160</text><text x="350" y="91" class="muted" font-size="13">Active days</text>
+    <text x="583" y="66" class="accent" font-size="31" font-weight="700">74</text><text x="583" y="91" class="muted" font-size="13">Busiest day</text>
+  </g>
+</svg>

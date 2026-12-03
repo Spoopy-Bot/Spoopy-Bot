@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="249" viewBox="0 0 700 249" role="img" aria-labelledby="title desc">
+  <title id="title">Contribution trend</title>
+  <desc id="desc">Contributions per month, including anonymized private activity. 2025-12: 2; 2026-01: 41; 2026-02: 50; 2026-03: 53; 2026-04: 44; 2026-05: 18; 2026-06: 10; 2026-07: 104; 2026-08: 272; 2026-09: 219; 2026-10: 298; 2026-11: 255; 2026-12: 55. The latest month is in progress.</desc>
+  <style>
+    .ink { fill: #1f2328; }
+    .muted { fill: #59636e; }
+    .rule { stroke: #d1d9e0; }
+    .accent { fill: #8847B9; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #f0f6fc; }
+      .muted { fill: #9198a1; }
+      .rule { stroke: #3d444d; }
+      .accent { fill: #c58df1; }
+    }
+  </style>
+  <defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#a668db" stop-opacity=".45"/><stop offset="1" stop-color="#a668db" stop-opacity=".04"/></linearGradient></defs>
+  <g font-family="Segoe UI, sans-serif" font-size="12">
+    <text class="ink" x="25" y="32" font-size="19" font-weight="700">Contribution trend</text>
+    <text class="muted" x="675" y="32" text-anchor="end">Monthly · latest month in progress</text>
+    <path class="rule" d="M 53 200 H 675"/><text class="muted" x="45" y="204" text-anchor="end">0</text>
+    <path class="rule" d="M 53 159 H 675"/><text class="muted" x="45" y="163" text-anchor="end">100</text>
+    <path class="rule" d="M 53 118 H 675"/><text class="muted" x="45" y="122" text-anchor="end">200</text>
+    <path class="rule" d="M 53 77 H 675"/><text class="muted" x="45" y="81" text-anchor="end">300</text>
+    <polygon points="53,200 53.00,199.18 104.83,183.19 156.67,179.50 208.50,178.27 260.33,181.96 312.17,192.62 364.00,195.90 415.83,157.36 467.67,88.48 519.50,110.21 571.33,77.82 623.17,95.45 675.00,177.45 675,200" fill="url(#area)"/>
+    <polyline points="53.00,199.18 104.83,183.19 156.67,179.50 208.50,178.27 260.33,181.96 312.17,192.62 364.00,195.90 415.83,157.36 467.67,88.48 519.50,110.21 571.33,77.82 623.17,95.45 675.00,177.45" fill="none" stroke="#a668db" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="675" cy="177.45" r="4" class="accent"/>
+    <text class="muted" x="53.00" y="222" text-anchor="middle">Dec</text>
+    <text class="muted" x="156.67" y="222" text-anchor="middle">Feb</text>
+    <text class="muted" x="260.33" y="222" text-anchor="middle">Apr</text>
+    <text class="muted" x="364.00" y="222" text-anchor="middle">Jun</text>
+    <text class="muted" x="467.67" y="222" text-anchor="middle">Aug</text>
+    <text class="muted" x="571.33" y="222" text-anchor="middle">Oct</text>
+    <text class="muted" x="675.00" y="222" text-anchor="middle">Dec</text>
+  </g>
+</svg>

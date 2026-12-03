@@ -10,6 +10,20 @@
   <a href="https://elixir-lang.org/"><img src="assets/elixir-favorite.svg" alt="Favorite programming language: Elixir"></a>
 </p>
 
+## GitHub activity
+
+<p align="center">
+  <a href="https://github.com/Spoopy-Bot?tab=overview#contributions">
+    <img src="assets/contribution-trend.svg" width="700" alt="Monthly contributions, including anonymized private activity">
+  </a>
+</p>
+
+<p align="center">
+  <img src="assets/contribution-summary.svg" width="700" alt="1,421 contributions, 160 active days, and 74 contributions on the busiest day">
+</p>
+
+Past year, including anonymized private activity. Snapshot: 2026-12-03.
+
 ## Languages across repositories
 
 <p align="center">
