@@ -13,10 +13,10 @@
 ## Languages across repositories
 
 <p align="center">
-  <img src="assets/languages.svg" width="700" alt="Repositories by language: HTML 7, CSS 5, Python 5, JavaScript 3, Shell 3, Batchfile 2, Java 2, TeX 2.">
+  <img src="assets/languages.svg" width="700" alt="Share of detected code bytes by language: TeX 22.8%, Rust 12.3%, HTML 10.2%, Typst 8.0%, CSS 7.1%, TypeScript 7.0%, Elixir 6.4%, Other 26.2%.">
 </p>
 
-Top languages by repository count across my public and private GitHub repositories. One repository can count toward several languages. Forks are excluded. Snapshot: 2026-12-03.
+Share of GitHub-detected code bytes across my public and private repositories. Forks are excluded. Other combines the remaining languages. Snapshot: 2026-12-03.
 
 <details>
 <summary>Tools I work with</summary>
