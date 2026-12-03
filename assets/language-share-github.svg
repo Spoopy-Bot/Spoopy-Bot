@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="294" viewBox="0 0 700 294" role="img" aria-labelledby="title desc">
+  <title id="title">Code by language</title>
+  <desc id="desc">Share of code bytes across public and private repositories. TeX 22.8%, Rust 12.3%, HTML 10.2%, Typst 8.0%, CSS 7.1%, TypeScript 7.0%, Elixir 6.4%, Other 26.2%.</desc>
+  <style>
+    .ink { fill: #1f2328; }
+    .muted { fill: #59636e; }
+    .rule { stroke: #d1d9e0; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #f0f6fc; }
+      .muted { fill: #9198a1; }
+      .rule { stroke: #3d444d; }
+    }
+  </style>
+  <g font-family="Segoe UI, sans-serif" class="ink">
+    <text x="28" y="35" font-size="19" font-weight="700">Code by language</text>
+    <text x="665" y="35" font-size="13" text-anchor="end" class="muted">Share of code bytes</text>
+    <path d="M28 51H672" class="rule"/>
+    <path fill="#3D6117" d="M 176.000 63.000 A 101 101 0 0 1 276.041 150.115 L 243.354 154.652 A 68 68 0 0 0 176.000 96.000 Z"><title>TeX: 22.8%</title></path>
+    <path fill="#dea584" d="M 276.041 150.115 A 101 101 0 0 1 257.273 223.964 L 230.718 204.372 A 68 68 0 0 0 243.354 154.652 Z"><title>Rust: 12.3%</title></path>
+    <path fill="#e34c26" d="M 257.273 223.964 A 101 101 0 0 1 205.200 260.687 L 195.659 229.096 A 68 68 0 0 0 230.718 204.372 Z"><title>HTML: 10.2%</title></path>
+    <path fill="#239dad" d="M 205.200 260.687 A 101 101 0 0 1 154.871 262.765 L 161.774 230.495 A 68 68 0 0 0 195.659 229.096 Z"><title>Typst: 8.0%</title></path>
+    <path fill="#663399" d="M 154.871 262.765 A 101 101 0 0 1 114.270 243.940 L 134.439 217.821 A 68 68 0 0 0 161.774 230.495 Z"><title>CSS: 7.1%</title></path>
+    <path fill="#3178c6" d="M 114.270 243.940 A 101 101 0 0 1 86.271 210.366 L 115.589 195.216 A 68 68 0 0 0 134.439 217.821 Z"><title>TypeScript: 7.0%</title></path>
+    <path fill="#8847B9" d="M 86.271 210.366 A 101 101 0 0 1 75.277 171.481 L 108.187 169.037 A 68 68 0 0 0 115.589 195.216 Z"><title>Elixir: 6.4%</title></path>
+    <path fill="#797488" d="M 75.277 171.481 A 101 101 0 0 1 176.000 63.000 L 176.000 96.000 A 68 68 0 0 0 108.187 169.037 Z"><title>Other: 26.2%</title></path>
+    <text x="176" y="164" text-anchor="middle" font-size="27" font-weight="700">100%</text>
+    <text x="176" y="185" text-anchor="middle" font-size="12" class="muted">all detected code</text>
+    <g font-size="15">
+    <circle cx="341" cy="80" r="5" fill="#3D6117"/><text x="357" y="85">TeX</text><text x="665" y="85" text-anchor="end" font-weight="600">22.8%</text>
+    <circle cx="341" cy="104" r="5" fill="#dea584"/><text x="357" y="109">Rust</text><text x="665" y="109" text-anchor="end" font-weight="600">12.3%</text>
+    <circle cx="341" cy="128" r="5" fill="#e34c26"/><text x="357" y="133">HTML</text><text x="665" y="133" text-anchor="end" font-weight="600">10.2%</text>
+    <circle cx="341" cy="152" r="5" fill="#239dad"/><text x="357" y="157">Typst</text><text x="665" y="157" text-anchor="end" font-weight="600">8.0%</text>
+    <circle cx="341" cy="176" r="5" fill="#663399"/><text x="357" y="181">CSS</text><text x="665" y="181" text-anchor="end" font-weight="600">7.1%</text>
+    <circle cx="341" cy="200" r="5" fill="#3178c6"/><text x="357" y="205">TypeScript</text><text x="665" y="205" text-anchor="end" font-weight="600">7.0%</text>
+    <circle cx="341" cy="224" r="5" fill="#8847B9"/><text x="357" y="229">Elixir</text><text x="665" y="229" text-anchor="end" font-weight="600">6.4%</text>
+    <circle cx="341" cy="248" r="5" fill="#797488"/><text x="357" y="253">Other</text><text x="665" y="253" text-anchor="end" font-weight="600">26.2%</text>
+    </g>
+  </g>
+</svg>

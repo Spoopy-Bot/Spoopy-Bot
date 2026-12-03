@@ -13,7 +13,7 @@
 ## Languages across repositories
 
 <p align="center">
-  <img src="assets/language-share-donut.svg" width="700" alt="Share of detected code bytes by language: TeX 22.8%, Rust 12.3%, HTML 10.2%, Typst 8.0%, CSS 7.1%, TypeScript 7.0%, Elixir 6.4%, Other 26.2%.">
+  <img src="assets/language-share-github.svg" width="700" alt="Share of detected code bytes by language: TeX 22.8%, Rust 12.3%, HTML 10.2%, Typst 8.0%, CSS 7.1%, TypeScript 7.0%, Elixir 6.4%, Other 26.2%.">
 </p>
 
 Share of GitHub-detected code bytes across my public and private repositories. Forks are excluded. Other combines the remaining languages. Snapshot: 2026-12-03.
