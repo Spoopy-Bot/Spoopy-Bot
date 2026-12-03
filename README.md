@@ -14,23 +14,23 @@
 
 <p align="center">
   <a href="https://github.com/Spoopy-Bot?tab=overview#contributions">
-    <img src="assets/contribution-trend.svg" width="700" alt="Monthly contributions, including anonymized private activity">
+    <img src="assets/activity-trend.svg" width="700" alt="Monthly contributions, including anonymized private activity">
   </a>
 </p>
 
 <p align="center">
-  <img src="assets/contribution-summary.svg" width="700" alt="1,421 contributions, 160 active days, and 74 contributions on the busiest day">
+  <img src="assets/activity-summary.svg" width="700" alt="Total contributions, active days and busiest day">
 </p>
 
-Past year, including anonymized private activity. Snapshot: 2026-12-03.
+Past year, including anonymized private activity. The activity cards refresh daily.
 
 ## Languages across repositories
 
 <p align="center">
-  <img src="assets/language-share-github.svg" width="700" alt="Share of detected code bytes by language: TeX 22.8%, Rust 12.3%, HTML 10.2%, Typst 8.0%, CSS 7.1%, TypeScript 7.0%, Elixir 6.4%, Other 26.2%.">
+  <img src="assets/language-share-dark.svg" width="700" alt="Share of detected code bytes by language across public and private repositories">
 </p>
 
-Share of GitHub-detected code bytes across my public and private repositories. Forks are excluded. Other combines the remaining languages. Snapshot: 2026-12-03.
+Share of GitHub-detected code bytes across my public and private repositories. Forks are excluded. Other combines the remaining languages.
 
 <details>
 <summary>Tools I work with</summary>
