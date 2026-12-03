@@ -11,7 +11,7 @@
 ## Languages across repositories
 
 <p align="center">
-  <img src="assets/language-share-profile.svg" width="700" alt="Share of detected code bytes by language across public and private repositories">
+  <img src="assets/language-overview.svg" width="700" alt="Share of detected code bytes by language across public and private repositories">
 </p>
 
 Share of GitHub-detected code bytes across my public and private repositories. Forks are excluded. Other combines the remaining languages.
@@ -20,12 +20,8 @@ Share of GitHub-detected code bytes across my public and private repositories. F
 
 <p align="center">
   <a href="https://github.com/Spoopy-Bot?tab=overview#contributions">
-    <img src="assets/activity-year-trend.svg" width="700" alt="Monthly contributions, including anonymized private activity">
+    <img src="assets/github-activity-overview.svg" width="700" alt="GitHub contributions by month, total contributions, active days, busiest day and longest streak">
   </a>
-</p>
-
-<p align="center">
-  <img src="assets/activity-year-summary.svg" width="700" alt="Total contributions, active days and busiest day">
 </p>
 
 Current calendar year, including anonymized private activity. Refreshed daily.

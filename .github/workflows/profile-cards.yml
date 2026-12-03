@@ -22,7 +22,7 @@ jobs:
         run: node scripts/refresh-cards.mjs
       - name: Publish changed cards
         run: |
-          git add -- assets/activity-year-trend.svg assets/activity-year-summary.svg assets/language-share-profile.svg
+          git add -- assets/github-activity-overview.svg assets/language-overview.svg
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Profil: oppdater statistikkort'
           git push

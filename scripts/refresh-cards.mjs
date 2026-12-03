@@ -31,53 +31,67 @@ function card(title, description, height, content) {
     '<g font-family="Segoe UI, sans-serif" fill="#f0f6fc">' + content + '</g></svg>\n';
 }
 
-function activityCards(rows, year) {
-  const months = new Map();
+function activityCard(rows, year) {
+  const months = Array(12).fill(null);
+  let total = 0;
+  let activeDays = 0;
+  let busiest = 0;
+  let streak = 0;
+  let longest = 0;
   for (const { date, count } of rows) {
-    const month = date.slice(0, 7);
-    months.set(month, (months.get(month) ?? 0) + count);
+    const month = Number(date.slice(5, 7)) - 1;
+    months[month] = (months[month] ?? 0) + count;
+    total += count;
+    busiest = Math.max(busiest, count);
+    if (count > 0) {
+      activeDays++;
+      streak++;
+      longest = Math.max(longest, streak);
+    } else {
+      streak = 0;
+    }
   }
-  const values = Array.from({ length: 12 }, (_, i) => {
-    const month = year + '-' + String(i + 1).padStart(2, '0');
-    return [month, months.get(month) ?? null];
-  });
-  const elapsed = values.filter(([, count]) => count !== null);
-  const lastX = 58 + (elapsed.length - 1) * 612 / 11;
-  const peak = Math.max(...elapsed.map(([, count]) => count));
-  const interval = Math.max(10, Math.ceil(peak / 150) * 50);
-  const limit = interval * 3;
-  const x = (i) => 58 + i * 612 / (values.length - 1);
-  const y = (n) => 203 - n * 126 / limit;
-  const points = elapsed.map(([, count], i) => x(i).toFixed(2) + ',' + y(count).toFixed(2)).join(' ');
+
+  const elapsed = months.filter((count) => count !== null);
+  const interval = Math.max(10, Math.ceil(Math.max(...elapsed) / 150) * 50);
+  const x = (month) => 58 + month * 607 / 11;
+  const y = (count) => 295 - count * 121 / (interval * 3);
+  const points = elapsed.map((count, i) => x(i).toFixed(2) + ',' + y(count).toFixed(2)).join(' ');
+  const lastX = x(elapsed.length - 1);
   const grid = Array.from({ length: 4 }, (_, i) => {
-    const tick = i * interval;
-    return '<path d="M58 ' + y(tick) + 'H670" stroke="#30363d"/>' +
-      '<text x="47" y="' + (y(tick) + 4) + '" text-anchor="end">' + number.format(tick) + '</text>';
+    const value = i * interval;
+    return '<path d="M58 ' + y(value) + 'H665" stroke="#30363d"/>' +
+      '<text x="48" y="' + (y(value) + 4) + '" text-anchor="end">' + number.format(value) + '</text>';
   }).join('');
   const monthName = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
-  const labels = values.map(([month], i) => i % 2 === 0 || i === 11
-    ? '<text x="' + x(i) + '" y="225" text-anchor="middle">' + monthName.format(new Date(month + '-01T00:00:00Z')) + '</text>' : '').join('');
-  const trend = card('Contribution trend', year + ' monthly contribution counts, including anonymized private activity. ' +
-    elapsed.map(([month, count]) => month + ': ' + count).join('; '), 247,
-    '<text x="25" y="33" font-size="19" font-weight="700">Contribution trend · ' + year + '</text>' +
-    '<text x="670" y="33" text-anchor="end" font-size="12" fill="#9da7b3">Contributions by month</text>' +
+  const labels = Array.from({ length: 12 }, (_, i) => i % 2 === 0 || i === 11
+    ? '<text x="' + x(i) + '" y="319" text-anchor="middle">' +
+      monthName.format(new Date(Date.UTC(Number(year), i, 1))) + '</text>' : '').join('');
+  const stats = [
+    ['Contributions', number.format(total)],
+    ['Active days', number.format(activeDays)],
+    ['Busiest day', number.format(busiest)],
+    ['Longest streak', number.format(longest) + (longest === 1 ? ' day' : ' days')],
+  ];
+  const summary = stats.map(([label, value], i) => {
+    const left = 25 + i * 165;
+    return '<rect x="' + left + '" y="53" width="155" height="72" rx="10" fill="#0d1117" stroke="#30363d"/>' +
+      '<text x="' + (left + 13) + '" y="84" font-size="23" font-weight="700">' + value + '</text>' +
+      '<text x="' + (left + 13) + '" y="106" font-size="13" fill="#9da7b3">' + label + '</text>';
+  }).join('');
+  const description = 'Calendar year ' + year + '. Includes anonymized private activity. ' +
+    stats.map(([label, value]) => label + ': ' + value).join('; ') + '. Monthly contributions: ' +
+    elapsed.map((count, i) => monthName.format(new Date(Date.UTC(Number(year), i, 1))) + ' ' + count).join(', ') + '.';
+  const svg = card('GitHub activity', description, 341,
+    '<text x="25" y="33" font-size="19" font-weight="700">GitHub activity</text>' +
+    '<text x="670" y="33" text-anchor="end" font-size="13" fill="#9da7b3">' + year + ' · year to date</text>' +
+    summary +
+    '<text x="25" y="153" font-size="13" fill="#9da7b3">Contributions by month</text>' +
     '<g font-size="12" fill="#9da7b3">' + grid + labels + '</g>' +
-    '<polygon points="58,203 ' + points + ' ' + lastX + ',203" fill="url(#trend-fill)"/>' +
+    '<polygon points="58,295 ' + points + ' ' + lastX + ',295" fill="url(#trend-fill)"/>' +
     '<polyline points="' + points + '" fill="none" stroke="#f0f6fc" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
-    '<circle cx="' + lastX + '" cy="' + y(elapsed.at(-1)[1]) + '" r="4" fill="#f0f6fc"/>');
-  const total = rows.reduce((sum, { count }) => sum + count, 0);
-  const active = rows.filter(({ count }) => count > 0).length;
-  const busiest = Math.max(...rows.map(({ count }) => count));
-  const stats = [[year + ' contributions', total], ['Active days', active], ['Busiest day', busiest]];
-  const summary = card('Contribution summary', stats.map(([name, value]) => name + ': ' + value).join('; ') +
-    '. Includes anonymized private contributions.', 125,
-    '<path d="M233 34V99 M467 34V99" stroke="#30363d"/>' +
-    stats.map(([name, value], i) => {
-      const xPos = Math.round((i + .5) * 700 / 3);
-      return '<text x="' + xPos + '" y="65" text-anchor="middle" font-size="31" font-weight="700">' + number.format(value) + '</text>' +
-        '<text x="' + xPos + '" y="91" text-anchor="middle" font-size="13" fill="#9da7b3">' + name + '</text>';
-    }).join(''));
-  return { trend, summary, total, active, busiest, date: rows.at(-1).date };
+    '<circle cx="' + lastX + '" cy="' + y(elapsed.at(-1)) + '" r="4" fill="#f0f6fc"/>');
+  return { svg, total, activeDays, busiest, longest, date: rows.at(-1).date };
 }
 
 async function languageCard(token) {
@@ -91,11 +105,15 @@ async function languageCard(token) {
   }
   const counts = new Map();
   let privateWithLanguages = 0;
+  let repositoriesWithLanguages = 0;
   for (const repo of repositories) {
     const languages = await (await request(api + '/repos/' + owner + '/' + encodeURIComponent(repo.name) + '/languages', headers)).json();
-    if (repo.private && Object.values(languages).some((bytes) => bytes > 0)) privateWithLanguages++;
-    for (const [name, bytes] of Object.entries(languages)) {
-      if (Number.isSafeInteger(bytes) && bytes > 0) counts.set(name, (counts.get(name) ?? 0) + bytes);
+    const detected = Object.entries(languages).filter(([, bytes]) => Number.isSafeInteger(bytes) && bytes > 0);
+    if (!detected.length) continue;
+    repositoriesWithLanguages++;
+    if (repo.private) privateWithLanguages++;
+    for (const [name, bytes] of detected) {
+      counts.set(name, (counts.get(name) ?? 0) + bytes);
     }
   }
   if (!privateWithLanguages || !counts.size) throw new Error('Private language totals are unavailable');
@@ -129,9 +147,9 @@ async function languageCard(token) {
       '<text x="361" y="' + y + '" font-size="14">' + escape(language) + '</text>' +
       '<text x="670" y="' + y + '" text-anchor="end" font-size="14">' + percent(i) + '</text>';
   }).join('');
-  return card('Code by language', entries.map(([language], i) => language + ': ' + percent(i)).join('; '), 291,
+  return card('Code by language', repositoriesWithLanguages + ' repositories with detected languages. ' + entries.map(([language], i) => language + ': ' + percent(i)).join('; '), 291,
     '<text x="25" y="33" font-size="19" font-weight="700">Code by language</text>' +
-    '<text x="670" y="33" text-anchor="end" font-size="12" fill="#9da7b3">Share of code bytes</text>' + content +
+    '<text x="670" y="33" text-anchor="end" font-size="12" fill="#9da7b3">Code bytes · ' + number.format(repositoriesWithLanguages) + ' repositories</text>' + content +
     '<text x="176" y="173" text-anchor="middle" font-size="29" font-weight="700">' + number.format(counts.size) + '</text><text x="176" y="195" text-anchor="middle" font-size="12" fill="#9da7b3">detected languages</text>');
 }
 
@@ -147,10 +165,9 @@ const yearRows = rows.filter(({ date }) => date.startsWith(year + '-') && date <
 if (yearRows[0]?.date !== year + '-01-01' || yearRows.at(-1)?.date !== today) {
   throw new Error('GitHub did not return the current calendar year through today');
 }
-const cards = activityCards(yearRows, year);
-await writeFile(new URL('activity-year-trend.svg', assets), cards.trend);
-await writeFile(new URL('activity-year-summary.svg', assets), cards.summary);
+const activity = activityCard(yearRows, year);
+await writeFile(new URL('github-activity-overview.svg', assets), activity.svg);
 if (process.env.PROFILE_LANGUAGE_TOKEN) {
-  await writeFile(new URL('language-share-profile.svg', assets), await languageCard(process.env.PROFILE_LANGUAGE_TOKEN));
+  await writeFile(new URL('language-overview.svg', assets), await languageCard(process.env.PROFILE_LANGUAGE_TOKEN));
 }
-console.log('Contribution cards: ' + cards.total + ' contributions, ' + cards.active + ' active days, peak ' + cards.busiest + ', through ' + cards.date);
+console.log('Activity: ' + activity.total + ' contributions, ' + activity.activeDays + ' active days, peak ' + activity.busiest + ', longest streak ' + activity.longest + ' days, through ' + activity.date);
