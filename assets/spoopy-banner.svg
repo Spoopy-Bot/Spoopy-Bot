@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 156" role="img" aria-labelledby="title">
+  <title id="title">Spoopy-Bot signal traces</title>
+  <defs>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#121023"/>
+      <stop offset="1" stop-color="#181332"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#8278b4" stroke-opacity=".14"/>
+    </pattern>
+  </defs>
+  <style>
+    .pulse { animation: trace 5s linear infinite; }
+    .pulse.alt { animation-delay: -2.5s; }
+    @keyframes trace { to { stroke-dashoffset: -650; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <rect x=".5" y=".5" width="699" height="155" rx="13" fill="url(#panel)" stroke="#3d365e"/>
+  <rect x="1" y="1" width="698" height="154" rx="12" fill="url(#grid)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M33 105H144L173 134H527L556 105H667" stroke="#5a4f89"/>
+    <path d="M33 51H139L162 28H538L561 51H667" stroke="#5a4f89"/>
+    <path class="pulse" d="M33 105H144L173 134H527L556 105H667" pathLength="650" stroke="#ad88ff" stroke-width="2" stroke-dasharray="74 576"/>
+    <path class="pulse alt" d="M33 51H139L162 28H538L561 51H667" pathLength="650" stroke="#69e6d2" stroke-width="2" stroke-dasharray="55 595"/>
+  </g>
+  <g fill="#ad88ff"><circle cx="33" cy="105" r="3"/><circle cx="667" cy="105" r="3"/></g>
+  <g fill="#69e6d2"><circle cx="33" cy="51" r="3"/><circle cx="667" cy="51" r="3"/></g>
+  <text x="350" y="92" text-anchor="middle" fill="#f4efff" font-family="Segoe UI, sans-serif" font-size="40" font-weight="700" letter-spacing="4">SPOOPY-BOT</text>
+</svg>
